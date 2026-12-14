@@ -43,6 +43,7 @@ If the user asks whether a skill is installed, check `~/.claude/skills/<name>/SK
 
 | Command | Use it when |
 |---|---|
+| `/diagnose` | Why did this fail, what is the real cause: a causes table labelled by how each cause is known, before any fix. Loads by itself for such tasks |
 | `/how` | How does this work, where should this live |
 | `/why` | Why is it this way, design history, regressions |
 | `/teach` | Explain a body of work so a person really understands it |

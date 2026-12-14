@@ -7,3 +7,4 @@ Speed first, but a demo that breaks on stage is the expensive failure.
 - **Quick fixes are allowed, and each one goes in `DEBT.md`** (one line: file, what was hacked, the real fix). A fixed sleep, a hard-coded value, a skipped error path all count.
 - Comments are fine. No pre-commit checks, no worktrees.
 - If this project lives past the event, run `/potato-start product` to tighten up; it starts from `DEBT.md`.
+- **Diagnose before fixing.** Use the `diagnose` skill before saying why something failed: label each cause Observed, Counted, Read or Guessed, and fix only what is Observed or Counted.

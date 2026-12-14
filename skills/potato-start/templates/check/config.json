@@ -1,4 +1,21 @@
 {
-  "roots": ["src"],
-  "exts": [".ts", ".tsx", ".js", ".jsx", ".mjs", ".rs", ".py", ".go"]
+  "roots": [
+    "src"
+  ],
+  "exts": [
+    ".ts",
+    ".tsx",
+    ".js",
+    ".jsx",
+    ".mjs",
+    ".rs",
+    ".py",
+    ".go"
+  ],
+  "diagnosis": {
+    "roots": [
+      "docs/investigations"
+    ],
+    "since": "<today, YYYY-MM-DD>"
+  }
 }

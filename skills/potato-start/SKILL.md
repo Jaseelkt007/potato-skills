@@ -54,7 +54,7 @@ No `CLAUDE.md`: create it with `# <project name>`, one line on what the project 
 
 **product** and **large**
 1. Copy `templates/check/run.mjs`, `lib.mjs` and `rules/*.mjs` to `scripts/check/`. Existing files: if identical, skip; if different, show the diff and ask.
-2. Write `scripts/check/config.json` from `templates/check/config.json` with this project's real `roots` (source folders) and `exts` (its languages).
+2. Write `scripts/check/config.json` from `templates/check/config.json` with this project's real `roots` (source folders) and `exts` (its languages). Set `diagnosis.since` to today and `diagnosis.roots` to where the project keeps failure reports (default `docs/investigations`): reports dated before `since` are left as they are.
 3. Seed the ratchets: `node scripts/check/run.mjs --tighten`, then `node scripts/check/run.mjs` must print `all N rules pass`.
 4. Pre-commit hook: copy `templates/githooks/pre-commit` to `.githooks/pre-commit` (executable), then `git config core.hooksPath .githooks`. Check first: an existing `core.hooksPath` or `.git/hooks/pre-commit` means ask.
 5. Encode what the project already knows. Read `CLAUDE.md` (and `AGENTS.md`, `CONTRIBUTING.md`) for "never / always / don't / must" rules that a script can check. List them with the check you would write; write the ones the owner approves as `scripts/check/rules/<id>.mjs` (shape: `{ id, why, run() }`, see the two templates), prove each fails on an injected violation, then shorten the paragraph to the rule's name.
@@ -74,5 +74,6 @@ No `CLAUDE.md`: create it with `# <project name>`, one line on what the project 
 ## Upgrading and changing mode
 
 - Same mode, newer version: replace the block, add template files that are new since the old version, re-run step 3 for anything missing. Never remove project rules.
+- Version 2 added the `diagnose` skill (global, `~/.claude/skills/diagnose`), its line in every block, and the `diagnosis-causes-table` rule with the `diagnosis` key in `config.json` (product and large).
 - Up a mode: run that mode's steps on top.
 - Down a mode (for example large to hackathon for a sprint): only when asked. Replace the block; leave `scripts/check` in place but unset `core.hooksPath` if the owner wants commits unblocked. Say what stays.
