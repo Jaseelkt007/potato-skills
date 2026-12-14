@@ -15,7 +15,8 @@ If the user asks whether a skill is installed, check `~/.claude/skills/<name>/SK
 |---|---|
 | `/potato-start hackathon` | A new project where speed matters: prove the demo path, log quick fixes in `DEBT.md` |
 | `/potato-start product` | Real users are coming: check gate, ratchets, pre-commit hook, a verification skill |
-| `/potato-start large` | Long-lived, agent-heavy code: product plus worktrees and before/after comparisons |
+| `/potato-start flow` | Long-lived, agent-heavy code built from plans: product plus checks by trigger, a slop pass and review per milestone, owner at the two ends |
+| `/potato-start large` | Like flow, but every behaviour change gets a worktree, a before/after and the owner's "better" |
 | `/potato-start <mode>` again | Upgrading a project's mode, or updating it after the reminder says its rules are outdated |
 | `/potato-help` | This list |
 
@@ -55,6 +56,7 @@ If the user asks whether a skill is installed, check `~/.claude/skills/<name>/SK
 
 | Command | Use it when |
 |---|---|
+| `/potato-build` | Build a plan from `docs/plans/` to the end: milestone loop, slop pass, background review, one final report |
 | `/poteto-mode` | Big work in her full style: principles, subagents, verified results |
 | `/swarm` | Fan out many parallel workers and get one report |
 | `/show-me-your-work` | Keep a decision log for work you will review later |
